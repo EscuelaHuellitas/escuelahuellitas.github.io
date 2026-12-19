@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --azul: #1f63b0;
-    --azul-oscuro: #17497f;
+    --azul: #1f5fd6;
+    --azul-oscuro: #1a3f9c;
     --amarillo: #f2c230;
     --verde: #5bb84a;
     --rojo: #e0462f;
@@ -24,7 +24,7 @@
     margin: 0;
     font-family: "Nunito", system-ui, sans-serif;
     color: var(--texto);
-    background: #d6ecfb;
+    background: #dbe9ff;
     line-height: 1.6;
   }
   h1, h2, h3, .logo-texto { font-family: "Fredoka", "Nunito", sans-serif; }
@@ -74,6 +74,7 @@
     background: linear-gradient(180deg, rgba(31,99,176,.35), rgba(23,73,127,.80));
   }
   .hero-contenido { position: relative; z-index: 2; max-width: 760px; }
+  .sello-svg { width: 190px; height: 190px; margin: 0 auto 18px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.3)); }
   .sello {
     width: 170px; height: 170px; margin: 0 auto 18px;
     border-radius: 50%;
@@ -168,10 +169,11 @@
 <body>
 
 <!-- Logo de Huellitas (dibujado en SVG): círculo azul, manitos de colores y nombre -->
-<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
   <symbol id="logo" viewBox="0 0 200 200">
     <circle cx="100" cy="100" r="98" fill="#fff"/>
     <circle cx="100" cy="100" r="88" fill="#1f63b0"/>
+    <!-- manitos -->
     <g>
       <ellipse cx="62" cy="56" rx="7" ry="9" fill="#f2c230"/>
       <circle cx="50" cy="48" r="3.5" fill="#f2c230"/><circle cx="56" cy="43" r="3.5" fill="#f2c230"/>
@@ -189,6 +191,7 @@
     </g>
     <text x="100" y="118" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="34" fill="#fff">Huellitas</text>
     <text x="100" y="138" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="12" fill="#fff" letter-spacing="1">Escuela de Lenguaje</text>
+    <!-- manitos inferiores -->
     <g>
       <ellipse cx="70" cy="158" rx="6" ry="8" fill="#f2c230"/>
       <circle cx="60" cy="152" r="3" fill="#f2c230"/><circle cx="66" cy="148" r="3" fill="#f2c230"/><circle cx="73" cy="148" r="3" fill="#f2c230"/>
@@ -201,6 +204,32 @@
       <ellipse cx="130" cy="158" rx="6" ry="8" fill="#e0462f"/>
       <circle cx="122" cy="152" r="3" fill="#e0462f"/><circle cx="128" cy="147" r="3" fill="#e0462f"/><circle cx="135" cy="148" r="3" fill="#e0462f"/>
     </g>
+  </symbol>
+  <symbol id="sello-excelencia" viewBox="0 0 300 300">
+    <defs>
+      <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffe98a"/>
+        <stop offset=".5" stop-color="#d9a520"/>
+        <stop offset="1" stop-color="#8a6510"/>
+      </linearGradient>
+      <path id="arcoTop" d="M 38 150 A 112 112 0 0 1 262 150"/>
+      <path id="arcoBot" d="M 15 150 A 135 135 0 0 0 285 150"/>
+    </defs>
+    <circle cx="150" cy="150" r="148" fill="url(#oro)"/>
+    <circle cx="150" cy="150" r="128" fill="none" stroke="#2b2412" stroke-width="3"/>
+    <circle cx="150" cy="150" r="112" fill="none" stroke="#2b2412" stroke-width="2" stroke-dasharray="2 6"/>
+    <circle cx="150" cy="150" r="92" fill="url(#oro)"/>
+    <circle cx="150" cy="150" r="86" fill="#1f5fd6"/>
+    <text font-family="Fredoka, sans-serif" font-weight="700" font-size="28" fill="#2b2412" letter-spacing="2">
+      <textPath href="#arcoTop" startOffset="50%" text-anchor="middle">EXCELENCIA</textPath>
+    </text>
+    <text font-family="Fredoka, sans-serif" font-weight="700" font-size="28" fill="#2b2412" letter-spacing="2">
+      <textPath href="#arcoBot" startOffset="50%" text-anchor="middle">ACADÉMICA</textPath>
+    </text>
+    <text x="22" y="160" font-size="26" fill="#2b2412">★</text>
+    <text x="262" y="160" font-size="26" fill="#2b2412">★</text>
+    <use href="#logo" x="72" y="64" width="156" height="156"/>
+    <text x="150" y="270" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#2b2412">2026</text>
   </symbol>
 </svg>
 
@@ -220,6 +249,7 @@
 </header>
 
 <div class="hero" id="inicio">
+  <!-- Fondo: la casa azul de la escuela, dibujada en SVG -->
   <svg class="fondo" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
       <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
@@ -231,13 +261,16 @@
     <circle cx="90" cy="70" r="40" fill="#fff" opacity=".6"/>
     <circle cx="130" cy="60" r="28" fill="#fff" opacity=".6"/>
     <circle cx="700" cy="90" r="34" fill="#fff" opacity=".6"/>
+    <!-- pasto -->
     <rect x="0" y="380" width="800" height="100" fill="#7bc96b"/>
+    <!-- casa -->
     <polygon points="170,210 330,120 490,210" fill="#17497f"/>
     <rect x="190" y="210" width="280" height="170" fill="#1f63b0"/>
     <rect x="230" y="250" width="50" height="50" fill="#fff"/>
     <rect x="310" y="250" width="50" height="50" fill="#fff"/>
     <rect x="390" y="250" width="30" height="50" fill="#fff"/>
     <rect x="265" y="300" width="50" height="80" fill="#17497f"/>
+    <!-- cerco amarillo -->
     <g fill="#f2c230">
       <rect x="130" y="350" width="8" height="40"/><rect x="160" y="350" width="8" height="40"/>
       <rect x="190" y="350" width="8" height="40"/><rect x="220" y="350" width="8" height="40"/>
@@ -248,6 +281,7 @@
       <rect x="490" y="350" width="8" height="40"/>
       <rect x="120" y="360" width="390" height="6"/>
     </g>
+    <!-- árboles -->
     <circle cx="580" cy="260" r="48" fill="#e07b2a"/>
     <rect x="575" y="300" width="10" height="90" fill="#7a4a1e"/>
     <circle cx="690" cy="250" r="44" fill="#f2a33a"/>
@@ -256,11 +290,7 @@
   <div class="velo"></div>
 
   <div class="hero-contenido">
-    <div class="sello" role="img" aria-label="Excelencia Académica 2026">
-      <div class="a">EXCELENCIA</div>
-      <div class="b">Académica</div>
-      <div class="c">2026</div>
-    </div>
+    <svg class="sello-svg" viewBox="0 0 300 300" role="img" aria-label="Excelencia Académica 2026"><use href="#sello-excelencia"/></svg>
     <h1>Un lugar para recordar</h1>
     <p>Escuela de Lenguaje Huellitas acompaña el desarrollo del habla y la comunicación de cada niño y niña, con un equipo que cree en cada huella.</p>
     <div class="botones">
@@ -292,18 +322,34 @@
 
 <section id="niveles">
   <h2>Niveles de educación</h2>
+  <p style="text-align:center; margin:-8px 0 20px;">Atendemos niños y niñas entre 3 años y 5 años 11 meses.</p>
   <div class="niveles">
     <div class="nivel">
-      <h3>[Nivel 1]</h3>
-      <p class="pendiente">[completar edades y descripción]</p>
+      <h3>Medio Mayor</h3>
     </div>
     <div class="nivel">
-      <h3>[Nivel 2]</h3>
-      <p class="pendiente">[completar edades y descripción]</p>
+      <h3>Prekinder</h3>
     </div>
     <div class="nivel">
-      <h3>[Nivel 3]</h3>
-      <p class="pendiente">[completar edades y descripción]</p>
+      <h3>Kinder</h3>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <h2>Información importante</h2>
+  <div class="niveles">
+    <div class="nivel">
+      <h3>Furgón escolar</h3>
+      <p class="pendiente">[nombre del conductor/empresa y teléfono]</p>
+    </div>
+    <div class="nivel">
+      <h3>Horarios de jornada</h3>
+      <p>Mañana: 8:15 a 12:30 hrs<br>Tarde: 14:00 a 18:00 hrs</p>
+    </div>
+    <div class="nivel">
+      <h3>Contacto</h3>
+      <p>WhatsApp: +56 9 7527 4185<br>Volcán Antillanca N°45, Quilen</p>
     </div>
   </div>
 </section>
@@ -311,7 +357,11 @@
 <section id="nosotros">
   <h2>Nosotros</h2>
   <div class="nosotros">
-    <p class="pendiente">[Completar: quiénes somos, historia de la escuela, misión, visión y valores.]</p>
+    <p>Escuela de Lenguaje Huellitas ofrece una opción de educación preescolar orientada a superar las dificultades de lenguaje en niños y niñas de entre 3 años y 5 años 11 meses de edad.</p>
+    <h3 style="font-family:Fredoka,sans-serif; color:var(--azul-oscuro);">Nuestra misión</h3>
+    <p>Lograr que nuestros alumnos/as superen su TEL, alcanzando una comunicación verbal efectiva en diferentes contextos, familiar, social y escolar, para que puedan enfrentar los nuevos desafíos de la educación regular y de la vida diaria.</p>
+    <h3 style="font-family:Fredoka,sans-serif; color:var(--azul-oscuro);">Nuestra visión</h3>
+    <p>Fortalecer la autonomía y calidad del establecimiento, atendiendo de forma integral a nuestros niños y niñas, donde predomine el respeto a la diversidad del entorno social, natural y cultural; potenciando la participación de la familia como agente educativo del proceso de enseñanza aprendizaje.</p>
     <p class="pendiente">[Completar: equipo de profesionales (fonoaudiólogas, educadoras, asistentes) y sus roles.]</p>
   </div>
 </section>
