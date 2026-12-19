@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escuela de Lenguaje Huellitas</title>
+<meta name="description" content="Escuela de Lenguaje Huellitas: un lugar para recordar. Matrículas abiertas para Admisión 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #1f63b0;
+    --azul-oscuro: #17497f;
+    --amarillo: #f2c230;
+    --verde: #5bb84a;
+    --rojo: #e0462f;
+    --naranja: #f39a2b;
+    --dorado: #d9a520;
+    --crema: #f5f9ff;
+    --texto: #23324a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--texto);
+    background: #d6ecfb;
+    line-height: 1.6;
+  }
+  h1, h2, h3, .logo { font-family: "Fredoka", "Nunito", sans-serif; }
+  a { color: var(--azul); }
+
+  header {
+    background: var(--azul);
+    color: #fff;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .marca { display: flex; align-items: center; gap: 12px; }
+  .logo { font-size: 2rem; font-weight: 700; line-height: 1; }
+  .logo small { display: block; font-size: .8rem; font-weight: 400; opacity: .9; }
+  .manitos { display: flex; gap: 4px; }
+  .manitos span { width: 14px; height: 18px; border-radius: 50% 50% 45% 45%; }
+  nav a { color: #fff; text-decoration: none; margin-left: 16px; font-weight: 600; }
+  nav a:hover { text-decoration: underline; }
+
+  .hero {
+    text-align: center;
+    padding: 48px 20px 40px;
+    background: linear-gradient(180deg, #dfeeff 0%, var(--crema) 100%);
+  }
+  .sello {
+    width: 180px; height: 180px; margin: 0 auto 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffe27a, var(--dorado) 60%, #b98712);
+    box-shadow: 0 6px 18px rgba(0,0,0,.2), inset 0 0 0 6px rgba(255,255,255,.35);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #2b2412; text-align: center; padding: 16px;
+    font-family: "Fredoka", sans-serif; font-weight: 700;
+  }
+  .sello .a { font-size: .85rem; letter-spacing: 1px; }
+  .sello .b { font-size: 1.6rem; line-height: 1; margin: 4px 0; }
+  .sello .c { font-size: .85rem; }
+  .hero h1 { font-size: 2.6rem; color: var(--azul-oscuro); margin: 0 0 8px; }
+  .hero p { font-size: 1.15rem; margin: 0 auto 24px; max-width: 640px; }
+
+  .botones { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 999px;
+    text-decoration: none; font-weight: 700; font-family: "Fredoka", sans-serif;
+  }
+  .btn-whats { background: var(--verde); color: #fff; }
+  .btn-ig { background: #fff; color: var(--azul); border: 2px solid var(--azul); }
+  .btn-disabled { background: #cfd8e6; color: #5a6578; cursor: not-allowed; }
+
+  section { padding: 40px 20px; max-width: 1000px; margin: 0 auto; }
+  section h2 { color: var(--azul); font-size: 1.9rem; margin: 0 0 16px; text-align: center; }
+
+  .admision {
+    background: #fff; border-radius: 18px; padding: 28px;
+    box-shadow: 0 4px 16px rgba(31,99,176,.12);
+    border-top: 8px solid var(--amarillo);
+  }
+  .jornadas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 18px; }
+  .jornada { background: var(--crema); border-radius: 14px; padding: 16px; text-align: center; }
+  .jornada h3 { margin: 0 0 4px; color: var(--azul-oscuro); }
+  .jornada p { margin: 0; font-weight: 600; }
+
+  .noticias { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .card {
+    background: #fff; border-radius: 16px; padding: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+    border-left: 6px solid var(--verde);
+  }
+  .card:nth-child(2) { border-left-color: var(--rojo); }
+  .card:nth-child(3) { border-left-color: var(--naranja); }
+  .card:nth-child(4) { border-left-color: var(--amarillo); }
+  .card h3 { margin: 0 0 6px; color: var(--azul-oscuro); }
+  .card .fecha { font-size: .85rem; color: #6a768a; margin-bottom: 8px; }
+
+  .apoderados {
+    background: var(--azul); color: #fff; border-radius: 18px;
+    padding: 28px; text-align: center;
+  }
+  .apoderados h2 { color: #fff; }
+  .apoderados p { max-width: 620px; margin: 0 auto 16px; }
+
+  footer {
+    background: var(--azul-oscuro); color: #dbe7f7;
+    text-align: center; padding: 28px 20px; font-size: .95rem;
+  }
+  footer a { color: #fff; }
+  footer .redes { margin: 10px 0; }
+  .frase { font-family: "Fredoka", sans-serif; font-size: 1.1rem; color: var(--amarillo); }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    nav a { margin-left: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="marca">
+    <div class="manitos" aria-hidden="true">
+      <span style="background:var(--amarillo)"></span>
+      <span style="background:var(--verde)"></span>
+      <span style="background:var(--rojo)"></span>
+      <span style="background:var(--naranja)"></span>
+    </div>
+    <div class="logo">Huellitas<small>Escuela de Lenguaje</small></div>
+  </div>
+  <nav>
+    <a href="#admision">Admisión</a>
+    <a href="#noticias">Noticias</a>
+    <a href="#apoderados">Apoderados</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="sello" role="img" aria-label="Excelencia Académica 2026">
+    <div class="a">EXCELENCIA</div>
+    <div class="b">Académica</div>
+    <div class="c">2026</div>
+  </div>
+  <h1>Un lugar para recordar</h1>
+  <p>Escuela de Lenguaje Huellitas acompaña el desarrollo del habla y la comunicación de cada niño y niña, con un equipo que cree en cada huella.</p>
+  <div class="botones">
+    <a class="btn btn-whats" href="https://wa.me/56975274185" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    <a class="btn btn-ig" href="https://www.instagram.com/escueladelenguajehuellitas/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</div>
+
+<section id="admision">
+  <div class="admision">
+    <h2>Admisión 2027: matrículas abiertas</h2>
+    <p style="text-align:center; margin:0 0 6px;"><strong>Agenda tu evaluación fonoaudiológica.</strong> Te esperamos.</p>
+    <div class="jornadas">
+      <div class="jornada">
+        <h3>Jornada mañana</h3>
+        <p>8:15 a 12:30 hrs</p>
+      </div>
+      <div class="jornada">
+        <h3>Jornada tarde</h3>
+        <p>14:00 a 18:00 hrs</p>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:20px;">
+      <a class="btn btn-whats" href="https://wa.me/56975274185" target="_blank" rel="noopener">Agendar por WhatsApp: +56 9 7527 4185</a>
+    </p>
+  </div>
+</section>
+
+<section id="noticias">
+  <h2>Noticias y actividades</h2>
+  <div class="noticias">
+    <article class="card">
+      <h3>Matrículas abiertas 2027</h3>
+      <div class="fecha">Admisión</div>
+      <p>Revisa las jornadas y agenda tu evaluación fonoaudiológica.</p>
+    </article>
+    <article class="card">
+      <h3>Excelencia Académica 2026</h3>
+      <div class="fecha">Reconocimiento</div>
+      <p>Celebramos el trabajo de todo el equipo y de las familias durante este año.</p>
+    </article>
+    <article class="card">
+      <h3>Campaña Teletón</h3>
+      <div class="fecha">Solidaridad</div>
+      <p>Ex alumnos y familias se suman a la campaña. Te esperamos en nuestra escuelita.</p>
+    </article>
+    <article class="card">
+      <h3>Recordando lo vivido</h3>
+      <div class="fecha">Galería</div>
+      <p>Momentos de nuestras jornadas, actividades y celebraciones.</p>
+    </article>
+  </div>
+</section>
+
+<section id="apoderados">
+  <div class="apoderados">
+    <h2>Acceso para apoderados</h2>
+    <p>Aquí podrás revisar información de tu hijo o hija y documentos de la escuela. Estará disponible próximamente, con ingreso personal y seguro.</p>
+    <span class="btn btn-disabled">Próximamente</span>
+  </div>
+</section>
+
+<footer id="contacto">
+  <p class="frase">Un lugar para recordar</p>
+  <p>WhatsApp: <a href="https://wa.me/56975274185" target="_blank" rel="noopener">+56 9 7527 4185</a></p>
+  <p>Dirección: Volcán Antillanca N°45, Quilen, Puerto Varas, X Región de los Lagos</p>
+  <div class="redes">
+    <a href="https://www.instagram.com/escueladelenguajehuellitas/" target="_blank" rel="noopener">Instagram</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.facebook.com/escuelahuellitas" target="_blank" rel="noopener">Facebook</a>
+  </div>
+  <p style="font-size:.8rem; opacity:.8;">© Escuela de Lenguaje Huellitas</p>
+</footer>
+
+</body>
+</html>
