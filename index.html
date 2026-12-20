@@ -46,7 +46,7 @@
     z-index: 10;
   }
   .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
-  .marca .logo-svg { width: 58px; height: 58px; }
+  .marca .logo-img { height: 70px; width: auto; }
   .marca .logo-texto { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
   .marca small { display: block; font-size: .8rem; font-weight: 400; opacity: .9; }
   nav a { color: #fff; text-decoration: none; margin-left: 16px; font-weight: 600; }
@@ -63,12 +63,9 @@
     padding: 60px 20px;
     color: #fff;
     overflow: hidden;
-    background: linear-gradient(180deg, #8ccaf5, #3c8ed9);
+    background: url("CASA.jfif") center/cover no-repeat, linear-gradient(180deg, #8ccaf5, #3c8ed9);
   }
-  .hero .fondo {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    z-index: 0;
-  }
+  .hero .fondo { display: none; }
   .hero .velo {
     position: absolute; inset: 0; z-index: 1;
     background: linear-gradient(180deg, rgba(31,99,176,.35), rgba(23,73,127,.80));
@@ -235,7 +232,7 @@
 
 <header>
   <a class="marca" href="#inicio">
-    <svg class="logo-svg" viewBox="0 0 200 200" aria-label="Logo Huellitas" role="img"><use href="#logo"/></svg>
+    <img class="logo-img" src="LOGO.png" alt="Logo Huellitas">
     <div class="logo-texto">Huellitas<small>Escuela de Lenguaje</small></div>
   </a>
   <nav>
@@ -290,6 +287,7 @@
   <div class="velo"></div>
 
   <div class="hero-contenido">
+    <img src="EXCELENCIA%20ACADEMICA.jpeg" alt="Excelencia Académica 2026" style="width:190px; height:190px; object-fit:cover; border-radius:50%; margin:0 auto 18px; box-shadow:0 6px 18px rgba(0,0,0,.3);">
     <h1>Un lugar para recordar</h1>
     <p>Escuela de Lenguaje Huellitas acompaña el desarrollo del habla y la comunicación de cada niño y niña, con un equipo que cree en cada huella.</p>
     <div class="botones">
@@ -369,7 +367,7 @@
   <h2>Noticias y actividades</h2>
   <div class="noticias">
     <article class="card">
-      <div class="foto" style="background:linear-gradient(135deg,#f2c230,#f39a2b); color:#23324a; text-shadow:none;">Matrículas abiertas 2027</div>
+      <div class="foto" style="background:url('MATRICULAS%20ABIERTAS.jpeg') center/cover;"></div>
       <div class="cuerpo">
         <h3>Matrículas abiertas 2027</h3>
         <div class="fecha">Admisión</div>
@@ -385,7 +383,7 @@
       </div>
     </article>
     <article class="card">
-      <div class="foto" style="background:linear-gradient(135deg,#e0462f,#b52a18);">Ven y haz tu aporte</div>
+      <div class="foto" style="background:url('TELETON.jpeg') center/cover;"></div>
       <div class="cuerpo">
         <h3>Campaña Teletón</h3>
         <div class="fecha">Solidaridad</div>
@@ -393,7 +391,7 @@
       </div>
     </article>
     <article class="card">
-      <div class="foto" style="background:linear-gradient(135deg,#1f63b0,#5bb84a);">Día de la Educadora</div>
+      <div class="foto" style="background:url('TIAS.jpeg') center/cover;"></div>
       <div class="cuerpo">
         <h3>Día de la Educadora</h3>
         <div class="fecha">Nuestro equipo</div>
