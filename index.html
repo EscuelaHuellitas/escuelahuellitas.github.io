@@ -66,6 +66,8 @@
     background: url("CASA.jfif") center/cover no-repeat, linear-gradient(180deg, #8ccaf5, #3c8ed9);
   }
   .hero .fondo { display: none; }
+  .sello-img { position: absolute; top: 20px; right: 24px; z-index: 2; width: 120px; height: 120px; border-radius: 50%; object-fit: cover; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+  @media (max-width: 640px) { .sello-img { width: 80px; height: 80px; top: 10px; right: 10px; } }
   .hero .velo {
     position: absolute; inset: 0; z-index: 1;
     background: linear-gradient(180deg, rgba(31,99,176,.35), rgba(23,73,127,.80));
@@ -285,9 +287,9 @@
     <rect x="685" y="290" width="10" height="100" fill="#7a4a1e"/>
   </svg>
   <div class="velo"></div>
+  <img class="sello-img" src="EXCELENCIA%20ACADEMICA.jpeg" alt="Excelencia Académica 2026">
 
   <div class="hero-contenido">
-    <img src="EXCELENCIA%20ACADEMICA.jpeg" alt="Excelencia Académica 2026" style="width:190px; height:190px; object-fit:cover; border-radius:50%; margin:0 auto 18px; box-shadow:0 6px 18px rgba(0,0,0,.3);">
     <h1>Un lugar para recordar</h1>
     <p>Escuela de Lenguaje Huellitas acompaña el desarrollo del habla y la comunicación de cada niño y niña, con un equipo que cree en cada huella.</p>
     <div class="botones">
@@ -338,7 +340,7 @@
   <div class="niveles">
     <div class="nivel">
       <h3>Furgón escolar</h3>
-      <p class="pendiente">[nombre del conductor/empresa y teléfono]</p>
+      <p>Claudio Martínez<br>+56 9 6504 2588</p>
     </div>
     <div class="nivel">
       <h3>Horarios de jornada</h3>
@@ -346,7 +348,11 @@
     </div>
     <div class="nivel">
       <h3>Contacto</h3>
-      <p>WhatsApp: +56 9 7527 4185<br>Volcán Antillanca N°45, Quilen</p>
+      <p>WhatsApp: +56 9 7527 4185<br>Teléfono: 652 710 143<br>escuela.lenguaje.huellitas@gmail.com<br>Volcán Antillanca N°45, Quilen</p>
+    </div>
+    <div class="nivel">
+      <h3>Reglamento Interno Escolar</h3>
+      <p><a href="REGLAMENTO_INTERNO_ESCOLAR.pdf" target="_blank" rel="noopener">Ver reglamento (PDF)</a><br><span style="font-size:.85rem;">Última actualización: 4 de diciembre de 2026</span></p>
     </div>
   </div>
 </section>
@@ -359,6 +365,8 @@
     <p>Lograr que nuestros alumnos/as superen su TEL, alcanzando una comunicación verbal efectiva en diferentes contextos, familiar, social y escolar, para que puedan enfrentar los nuevos desafíos de la educación regular y de la vida diaria.</p>
     <h3 style="font-family:Fredoka,sans-serif; color:var(--azul-oscuro);">Nuestra visión</h3>
     <p>Fortalecer la autonomía y calidad del establecimiento, atendiendo de forma integral a nuestros niños y niñas, donde predomine el respeto a la diversidad del entorno social, natural y cultural; potenciando la participación de la familia como agente educativo del proceso de enseñanza aprendizaje.</p>
+    <h3 style="font-family:Fredoka,sans-serif; color:var(--azul-oscuro);">Nuestros sellos</h3>
+    <p>La familia, Educación Cósmica y Solidaridad.</p>
     <p class="pendiente">[Completar: equipo de profesionales (fonoaudiólogas, educadoras, asistentes) y sus roles.]</p>
   </div>
 </section>
@@ -367,7 +375,7 @@
   <h2>Noticias y actividades</h2>
   <div class="noticias">
     <article class="card">
-      <div class="foto" style="background:url('MATRICULAS%20ABIERTAS.jpeg') center/cover;"></div>
+      <img src="MATRICULAS%20ABIERTAS.jpeg" alt="Matrículas abiertas 2027" style="width:100%; display:block;">
       <div class="cuerpo">
         <h3>Matrículas abiertas 2027</h3>
         <div class="fecha">Admisión</div>
@@ -375,7 +383,7 @@
       </div>
     </article>
     <article class="card">
-      <div class="foto" style="background:linear-gradient(135deg,#5bb84a,#1f63b0);">Excelencia Académica 2026</div>
+      <img src="EXCELENCIA%20ACADEMICA.jpeg" alt="Excelencia Académica 2026" style="width:100%; display:block;">
       <div class="cuerpo">
         <h3>Excelencia Académica 2026</h3>
         <div class="fecha">Reconocimiento</div>
@@ -383,7 +391,7 @@
       </div>
     </article>
     <article class="card">
-      <div class="foto" style="background:url('TELETON.jpeg') center/cover;"></div>
+      <img src="TELETON.jpeg" alt="Campaña Teletón" style="width:100%; display:block;">
       <div class="cuerpo">
         <h3>Campaña Teletón</h3>
         <div class="fecha">Solidaridad</div>
@@ -391,7 +399,7 @@
       </div>
     </article>
     <article class="card">
-      <div class="foto" style="background:url('TIAS.jpeg') center/cover;"></div>
+      <img src="TIAS.jpeg" alt="Equipo de la escuela" style="width:100%; display:block;">
       <div class="cuerpo">
         <h3>Día de la Educadora</h3>
         <div class="fecha">Nuestro equipo</div>
