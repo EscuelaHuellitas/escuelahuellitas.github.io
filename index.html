@@ -2,661 +2,455 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<base target="_top">
-<title>Huellitas - Sistema interno</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escuela de Lenguaje Huellitas</title>
+<meta name="description" content="Escuela de Lenguaje Huellitas: un lugar para recordar. Matrículas abiertas para Admisión 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --azul:#1f5fd6; --azul-oscuro:#1a3f9c; --verde:#5bb84a; --rojo:#e0462f; --amarillo:#f2c230; --naranja:#f39a2b; --texto:#23324a; --fondo:#eef4ff; }
+  :root {
+    --azul: #1f5fd6;
+    --azul-oscuro: #1a3f9c;
+    --amarillo: #f2c230;
+    --verde: #5bb84a;
+    --rojo: #e0462f;
+    --naranja: #f39a2b;
+    --dorado: #d9a520;
+    --texto: #23324a;
+  }
   * { box-sizing: border-box; }
-  body { margin:0; font-family:"Nunito",system-ui,sans-serif; color:var(--texto); background:linear-gradient(180deg,#dbe9ff 0%,#f3f8ff 60%,#fff8e1 100%); min-height:100vh; }
-  h1,h2,h3 { font-family:"Fredoka",sans-serif; color:var(--azul-oscuro); margin:0 0 10px; }
-  header { background:linear-gradient(90deg,#1f5fd6,#2b7de0 50%,#1a3f9c); color:#fff; padding:10px 18px; display:flex; justify-content:space-between; align-items:center; border-bottom:6px solid var(--amarillo); box-shadow:0 4px 12px rgba(26,63,156,.25); }
-  header .marca { display:flex; align-items:center; gap:12px; font-family:"Fredoka",sans-serif; font-size:1.4rem; font-weight:700; }
-  header .marca img { height:58px; width:auto; }
-  header .marca img.sello { height:58px; width:58px; border-radius:50%; object-fit:cover; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.25); }
-  header .marca small { display:block; font-size:.8rem; font-weight:600; opacity:.9; font-family:"Nunito",sans-serif; }
-  header button.ghost { background:#fff; color:var(--azul-oscuro); border-color:#fff; }
-  main { max-width:960px; margin:20px auto; padding:0 14px; }
-  .card { background:#fff; border-radius:16px; padding:22px; box-shadow:0 6px 18px rgba(31,99,176,.12); margin-bottom:18px; border-top:6px solid var(--azul); }
-  .card h2 { border-left:6px solid var(--amarillo); padding-left:10px; }
-  .menu button:nth-child(1) { background:var(--verde); color:#fff; border-color:var(--verde); }
-  .menu button:nth-child(2) { background:var(--amarillo); color:#2b2412; border-color:var(--amarillo); }
-  .menu button:nth-child(3) { background:var(--naranja); color:#fff; border-color:var(--naranja); }
-  .menu button:nth-child(4) { background:var(--azul); color:#fff; border-color:var(--azul); }
-  label { display:block; font-weight:600; margin:10px 0 4px; }
-  input, select { width:100%; padding:10px 12px; border:1px solid #c9d6ee; border-radius:10px; font:inherit; }
-  input[type=file] { width:auto; padding:4px; }
-  button { background:var(--azul); color:#fff; border:0; border-radius:999px; padding:10px 18px; font:inherit; font-weight:700; cursor:pointer; margin:6px 6px 0 0; }
-  button.ghost { background:#fff; color:var(--azul); border:2px solid var(--azul); }
-  button.peligro { background:var(--rojo); }
-  button.mini { padding:6px 12px; font-size:.9rem; }
-  button:disabled { opacity:.5; cursor:not-allowed; }
-  .menu { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
-  .menu button { margin:0; }
-  .msg { margin-top:10px; font-weight:600; }
-  .msg.error { color:var(--rojo); }
-  .msg.ok { color:var(--verde); }
-  .sub { font-size:.9rem; color:#5a6b85; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
-  .persona { background:#f7faff; border-radius:14px; padding:14px; text-align:center; border-top:5px solid var(--amarillo); }
-  .persona.cambio { border:2px solid var(--verde); box-shadow:0 0 0 4px rgba(91,184,74,.20); background:#f1fbef; }
-  .persona img, .foto-grande { width:110px; height:110px; border-radius:50%; object-fit:cover; background:#dfe8f8; display:block; margin:0 auto 10px; }
-  .persona .estado { font-size:.85rem; font-weight:700; margin:4px 0 8px; }
-  .badge-cambio { display:inline-block; background:var(--verde); color:#fff; padding:3px 10px; border-radius:999px; font-size:.8rem; font-weight:700; margin:6px 0 2px; }
-  .activa { color:var(--verde); } .inactiva { color:var(--rojo); }
-  .badge { display:inline-block; padding:2px 10px; border-radius:999px; font-size:.8rem; font-weight:700; }
-  .badge.ok { background:#e3f5dd; color:#2f7a1c; } .badge.falta { background:#fde3de; color:#a53522; }
-  table { width:100%; border-collapse:collapse; }
-  td, th { text-align:left; padding:8px; border-bottom:1px solid #e3ebf7; }
-  iframe.visor { width:100%; height:560px; border:1px solid #c9d6ee; border-radius:12px; margin-top:12px; }
-  .doc { border:1px solid #e3ebf7; border-radius:12px; padding:12px; margin-bottom:10px; background:#f9fbff; }
-  .lienzo { width:100%; height:200px; border:2px dashed #9fb6dc; border-radius:12px; background:#fff; touch-action:none; }
-  .oculto { display:none !important; }
-  .fila { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
-  .fila > * { flex:1; min-width:180px; }
+  body {
+    margin: 0;
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--texto);
+    background: #dbe9ff;
+    line-height: 1.6;
+  }
+  h1, h2, h3, .logo-texto { font-family: "Fredoka", "Nunito", sans-serif; }
+  a { color: var(--azul); }
+  svg { display: block; }
+
+  /* ENCABEZADO */
+  header {
+    background: var(--azul);
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+  .marca .logo-img { height: 84px; width: auto; }
+  .marca .logo-texto { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+  .marca small { display: block; font-size: .8rem; font-weight: 400; opacity: .9; }
+  nav a { color: #fff; text-decoration: none; margin-left: 16px; font-weight: 600; }
+  nav a:hover { text-decoration: underline; }
+
+  /* PORTADA CON FONDO DE LA CASITA */
+  .hero {
+    position: relative;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    color: #fff;
+    overflow: hidden;
+    background: url("CASA.jfif") center/cover no-repeat, linear-gradient(180deg, #8ccaf5, #3c8ed9);
+  }
+  .hero .fondo { display: none; }
+  .sello-img { position: absolute; top: 20px; right: 24px; z-index: 2; width: 150px; height: 150px; border-radius: 50%; object-fit: cover; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+  @media (max-width: 640px) { .sello-img { width: 80px; height: 80px; top: 10px; right: 10px; } }
+  .hero .velo {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(31,99,176,.15), rgba(23,73,127,.6));
+  }
+  .hero-contenido { position: relative; z-index: 2; max-width: 760px; }
+  .sello-svg { width: 190px; height: 190px; margin: 0 auto 18px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.3)); }
+  .sello {
+    width: 170px; height: 170px; margin: 0 auto 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffe27a, var(--dorado) 60%, #b98712);
+    box-shadow: 0 6px 18px rgba(0,0,0,.25), inset 0 0 0 6px rgba(255,255,255,.35);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #2b2412; text-align: center; padding: 14px;
+    font-family: "Fredoka", sans-serif; font-weight: 700;
+  }
+  .sello .a { font-size: .8rem; letter-spacing: 1px; }
+  .sello .b { font-size: 1.5rem; line-height: 1; margin: 4px 0; }
+  .sello .c { font-size: .85rem; }
+  .hero h1 { font-size: 2.8rem; margin: 0 0 8px; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+  .hero p { font-size: 1.15rem; margin: 0 auto 24px; max-width: 640px; font-weight: 600; color: #fff; background: rgba(15,45,90,.72); padding: 12px 20px; border-radius: 14px; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+
+  .botones { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 999px;
+    text-decoration: none; font-weight: 700; font-family: "Fredoka", sans-serif;
+  }
+  .btn-whats { background: var(--verde); color: #fff; }
+  .btn-ig { background: #fff; color: var(--azul); border: 2px solid #fff; }
+  .btn-disabled { background: #cfd8e6; color: #5a6578; cursor: not-allowed; }
+
+  section { padding: 44px 20px; max-width: 1000px; margin: 0 auto; }
+  section h2 { color: var(--azul); font-size: 2rem; margin: 0 0 16px; text-align: center; }
+
+  /* ADMISIÓN */
+  .admision {
+    background: #fff; border-radius: 18px; padding: 28px;
+    box-shadow: 0 4px 16px rgba(31,99,176,.12);
+    border-top: 8px solid var(--amarillo);
+  }
+  .jornadas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 18px; }
+  .jornada { background: #f5f9ff; border-radius: 14px; padding: 16px; text-align: center; }
+  .jornada h3 { margin: 0 0 4px; color: var(--azul-oscuro); }
+  .jornada p { margin: 0; font-weight: 600; }
+
+  /* NIVELES */
+  .niveles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .nivel {
+    background: #fff; border-radius: 16px; padding: 20px; text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08); border-bottom: 6px solid var(--naranja);
+  }
+  .nivel:nth-child(2) { border-bottom-color: var(--verde); }
+  .nivel:nth-child(3) { border-bottom-color: var(--rojo); }
+  .nivel h3 { margin: 0 0 6px; color: var(--azul-oscuro); }
+  .nivel p { margin: 0; font-size: .95rem; }
+
+  /* NOSOTROS */
+  .nosotros { background: #fff; border-radius: 18px; padding: 28px; box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+  .nosotros p { font-size: 1.05rem; }
+  .pendiente { background: #fff8d6; border: 2px dashed var(--dorado); border-radius: 10px; padding: 10px 14px; font-style: italic; }
+
+  /* NOTICIAS */
+  .noticias { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .card {
+    background: #fff; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+  }
+  .card .foto { height: 160px; display: flex; align-items: center; justify-content: center; color: #fff; font-family: "Fredoka", sans-serif; font-size: 1.6rem; font-weight: 700; text-align: center; padding: 12px; text-shadow: 0 2px 6px rgba(0,0,0,.3); }
+  .card .cuerpo { padding: 18px; border-left: 6px solid var(--verde); }
+  .card:nth-child(2) .cuerpo { border-left-color: var(--rojo); }
+  .card:nth-child(3) .cuerpo { border-left-color: var(--naranja); }
+  .card:nth-child(4) .cuerpo { border-left-color: var(--amarillo); }
+  .card h3 { margin: 0 0 6px; color: var(--azul-oscuro); }
+  .card .fecha { font-size: .85rem; color: #6a768a; margin-bottom: 8px; }
+
+  /* APODERADOS E INTERNO */
+  .bloque { color: #fff; border-radius: 18px; padding: 28px; text-align: center; }
+  .bloque h2 { color: #fff; }
+  .bloque p { max-width: 620px; margin: 0 auto 16px; }
+  .apoderados { background: var(--azul); }
+  .interno { background: var(--azul-oscuro); margin-top: 20px; }
+  .lista-interna { text-align: left; max-width: 620px; margin: 0 auto 14px; }
+  .lista-interna li { margin: 4px 0; }
+
+  footer {
+    background: var(--azul-oscuro); color: #dbe7f7;
+    text-align: center; padding: 28px 20px; font-size: .95rem;
+  }
+  footer a { color: #fff; }
+  footer .redes { margin: 10px 0; }
+  .frase { font-family: "Fredoka", sans-serif; font-size: 1.1rem; color: var(--amarillo); }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 2rem; }
+    nav a { margin-left: 10px; font-size: .9rem; }
+  }
 </style>
 </head>
 <body>
+
+<!-- Logo de Huellitas (dibujado en SVG): círculo azul, manitos de colores y nombre -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="logo" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="98" fill="#fff"/>
+    <circle cx="100" cy="100" r="88" fill="#1f63b0"/>
+    <!-- manitos -->
+    <g>
+      <ellipse cx="62" cy="56" rx="7" ry="9" fill="#f2c230"/>
+      <circle cx="50" cy="48" r="3.5" fill="#f2c230"/><circle cx="56" cy="43" r="3.5" fill="#f2c230"/>
+      <circle cx="63" cy="42" r="3.5" fill="#f2c230"/><circle cx="70" cy="44" r="3.5" fill="#f2c230"/>
+    </g>
+    <g>
+      <ellipse cx="104" cy="50" rx="7" ry="9" fill="#5bb84a"/>
+      <circle cx="92" cy="42" r="3.5" fill="#5bb84a"/><circle cx="98" cy="37" r="3.5" fill="#5bb84a"/>
+      <circle cx="105" cy="36" r="3.5" fill="#5bb84a"/><circle cx="112" cy="38" r="3.5" fill="#5bb84a"/>
+    </g>
+    <g>
+      <ellipse cx="142" cy="58" rx="7" ry="9" fill="#e0462f"/>
+      <circle cx="130" cy="50" r="3.5" fill="#e0462f"/><circle cx="136" cy="45" r="3.5" fill="#e0462f"/>
+      <circle cx="143" cy="44" r="3.5" fill="#e0462f"/><circle cx="150" cy="46" r="3.5" fill="#e0462f"/>
+    </g>
+    <text x="100" y="118" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="34" fill="#fff">Huellitas</text>
+    <text x="100" y="138" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="12" fill="#fff" letter-spacing="1">Escuela de Lenguaje</text>
+    <!-- manitos inferiores -->
+    <g>
+      <ellipse cx="70" cy="158" rx="6" ry="8" fill="#f2c230"/>
+      <circle cx="60" cy="152" r="3" fill="#f2c230"/><circle cx="66" cy="148" r="3" fill="#f2c230"/><circle cx="73" cy="148" r="3" fill="#f2c230"/>
+    </g>
+    <g>
+      <ellipse cx="100" cy="162" rx="6" ry="8" fill="#5bb84a"/>
+      <circle cx="92" cy="156" r="3" fill="#5bb84a"/><circle cx="98" cy="151" r="3" fill="#5bb84a"/><circle cx="105" cy="152" r="3" fill="#5bb84a"/>
+    </g>
+    <g>
+      <ellipse cx="130" cy="158" rx="6" ry="8" fill="#e0462f"/>
+      <circle cx="122" cy="152" r="3" fill="#e0462f"/><circle cx="128" cy="147" r="3" fill="#e0462f"/><circle cx="135" cy="148" r="3" fill="#e0462f"/>
+    </g>
+  </symbol>
+  <symbol id="sello-excelencia" viewBox="0 0 300 300">
+    <defs>
+      <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffe98a"/>
+        <stop offset=".5" stop-color="#d9a520"/>
+        <stop offset="1" stop-color="#8a6510"/>
+      </linearGradient>
+      <path id="arcoTop" d="M 38 150 A 112 112 0 0 1 262 150"/>
+      <path id="arcoBot" d="M 15 150 A 135 135 0 0 0 285 150"/>
+    </defs>
+    <circle cx="150" cy="150" r="148" fill="url(#oro)"/>
+    <circle cx="150" cy="150" r="128" fill="none" stroke="#2b2412" stroke-width="3"/>
+    <circle cx="150" cy="150" r="112" fill="none" stroke="#2b2412" stroke-width="2" stroke-dasharray="2 6"/>
+    <circle cx="150" cy="150" r="92" fill="url(#oro)"/>
+    <circle cx="150" cy="150" r="86" fill="#1f5fd6"/>
+    <text font-family="Fredoka, sans-serif" font-weight="700" font-size="28" fill="#2b2412" letter-spacing="2">
+      <textPath href="#arcoTop" startOffset="50%" text-anchor="middle">EXCELENCIA</textPath>
+    </text>
+    <text font-family="Fredoka, sans-serif" font-weight="700" font-size="28" fill="#2b2412" letter-spacing="2">
+      <textPath href="#arcoBot" startOffset="50%" text-anchor="middle">ACADÉMICA</textPath>
+    </text>
+    <text x="22" y="160" font-size="26" fill="#2b2412">★</text>
+    <text x="262" y="160" font-size="26" fill="#2b2412">★</text>
+    <use href="#logo" x="72" y="64" width="156" height="156"/>
+    <text x="150" y="270" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#2b2412">2026</text>
+  </symbol>
+</svg>
+
 <header>
-  <div class="marca">
-    <img src="https://escuelahuellitas.github.io/LOGO.png" alt="Huellitas">
-    <div>Sistema interno<small>Escuela de Lenguaje Huellitas</small></div>
-    <img class="sello" src="https://escuelahuellitas.github.io/EXCELENCIA%20ACADEMICA.jpeg" alt="Excelencia Académica 2026">
-  </div>
-  <button id="btnSalir" class="ghost oculto" onclick="salir()">Salir</button>
+  <a class="marca" href="#inicio">
+    <img class="logo-img" src="LOGO.png" alt="Logo Huellitas">
+    <div class="logo-texto">Huellitas<small>Escuela de Lenguaje</small></div>
+  </a>
+  <nav>
+    <a href="#admision">Admisión</a>
+    <a href="#niveles">Niveles</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#noticias">Noticias</a>
+    <a href="#apoderados">Apoderados</a>
+    <a href="#interno">Equipo</a>
+  </nav>
 </header>
 
-<main>
-  <div id="msgGlobal" class="msg"></div>
+<div class="hero" id="inicio">
+  <!-- Fondo: la casa azul de la escuela, dibujada en SVG -->
+  <svg class="fondo" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#9fd8fb"/>
+        <stop offset="1" stop-color="#e9f7ff"/>
+      </linearGradient>
+    </defs>
+    <rect width="800" height="480" fill="url(#cielo)"/>
+    <circle cx="90" cy="70" r="40" fill="#fff" opacity=".6"/>
+    <circle cx="130" cy="60" r="28" fill="#fff" opacity=".6"/>
+    <circle cx="700" cy="90" r="34" fill="#fff" opacity=".6"/>
+    <!-- pasto -->
+    <rect x="0" y="380" width="800" height="100" fill="#7bc96b"/>
+    <!-- casa -->
+    <polygon points="170,210 330,120 490,210" fill="#17497f"/>
+    <rect x="190" y="210" width="280" height="170" fill="#1f63b0"/>
+    <rect x="230" y="250" width="50" height="50" fill="#fff"/>
+    <rect x="310" y="250" width="50" height="50" fill="#fff"/>
+    <rect x="390" y="250" width="30" height="50" fill="#fff"/>
+    <rect x="265" y="300" width="50" height="80" fill="#17497f"/>
+    <!-- cerco amarillo -->
+    <g fill="#f2c230">
+      <rect x="130" y="350" width="8" height="40"/><rect x="160" y="350" width="8" height="40"/>
+      <rect x="190" y="350" width="8" height="40"/><rect x="220" y="350" width="8" height="40"/>
+      <rect x="250" y="350" width="8" height="40"/><rect x="280" y="350" width="8" height="40"/>
+      <rect x="310" y="350" width="8" height="40"/><rect x="340" y="350" width="8" height="40"/>
+      <rect x="370" y="350" width="8" height="40"/><rect x="400" y="350" width="8" height="40"/>
+      <rect x="430" y="350" width="8" height="40"/><rect x="460" y="350" width="8" height="40"/>
+      <rect x="490" y="350" width="8" height="40"/>
+      <rect x="120" y="360" width="390" height="6"/>
+    </g>
+    <!-- árboles -->
+    <circle cx="580" cy="260" r="48" fill="#e07b2a"/>
+    <rect x="575" y="300" width="10" height="90" fill="#7a4a1e"/>
+    <circle cx="690" cy="250" r="44" fill="#f2a33a"/>
+    <rect x="685" y="290" width="10" height="100" fill="#7a4a1e"/>
+  </svg>
+  <div class="velo"></div>
+  <img class="sello-img" src="EXCELENCIA%20ACADEMICA.jpeg" alt="Excelencia Académica 2026">
 
-  <!-- INGRESO -->
-  <section id="vLogin" class="card oculto">
-    <h2>Ingresar</h2>
-    <form onsubmit="ingresar(); return false;">
-      <label for="correo">Correo</label>
-      <input id="correo" type="email" autocomplete="username" required>
-      <label for="clave">Clave</label>
-      <input id="clave" type="password" autocomplete="current-password" required>
-      <button type="submit">Entrar</button>
-    </form>
-    <div id="msgLogin" class="msg"></div>
-  </section>
-
-  <!-- CREAR / RESTABLECER CLAVE (viene desde el correo) -->
-  <section id="vReset" class="card oculto">
-    <h2>Elige tu clave</h2>
-    <p>La clave debe tener al menos 8 caracteres, con letras y números.</p>
-    <label for="nueva1">Nueva clave</label>
-    <input id="nueva1" type="password" autocomplete="new-password">
-    <label for="nueva2">Repite la clave</label>
-    <input id="nueva2" type="password" autocomplete="new-password">
-    <button onclick="guardarResetear()">Guardar clave</button>
-    <div id="msgReset" class="msg"></div>
-  </section>
-
-  <!-- MENÚ -->
-  <nav id="vMenu" class="menu oculto">
-    <button class="ghost" onclick="irA('miFicha')">Mi ficha</button>
-    <button class="ghost gestion oculto" onclick="irA('fichas')">Fichas</button>
-    <button class="ghost soloSG oculto" onclick="irA('usuarios')">Usuarios</button>
-    <button class="ghost" onclick="irA('clave')">Cambiar clave</button>
-  </nav>
-
-  <!-- MI FICHA (trabajadora) -->
-  <section id="vMiFicha" class="card oculto">
-    <div class="fila">
-      <div>
-        <img id="fotoMia" class="foto-grande" alt="Foto">
-        <input id="archivoFoto" type="file" accept="image/png,image/jpeg">
-        <button class="ghost" onclick="subirMiFoto()">Subir o cambiar foto</button>
-        <div id="msgFoto" class="msg"></div>
-      </div>
-      <div>
-        <h2 id="miNombre"></h2>
-        <p id="miRut" class="sub"></p>
-        <p id="miCargo"></p>
-        <p id="miNivel"></p>
-      </div>
+  <div class="hero-contenido">
+    <h1>Un lugar para recordar</h1>
+    <p>Escuela de Lenguaje Huellitas acompaña el desarrollo del habla y la comunicación de cada niño y niña, con un equipo que cree en cada huella.</p>
+    <div class="botones">
+      <a class="btn btn-whats" href="https://wa.me/56975274185" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      <a class="btn btn-ig" href="https://www.instagram.com/escueladelenguajehuellitas/" target="_blank" rel="noopener">Instagram</a>
     </div>
+  </div>
+</div>
 
-    <h3 style="margin-top:22px;">Mis datos de contacto</h3>
-    <div id="miDatosVista"></div>
-    <div id="miDatosForm" class="oculto">
-      <div class="fila">
-        <div><label>Teléfono</label><input id="mTelefono"></div>
-        <div><label>Dirección</label><input id="mDireccion"></div>
-        <div><label>Correo de contacto</label><input id="mCorreo" type="email"></div>
+<section id="admision">
+  <div class="admision">
+    <h2>Admisión 2027: matrículas abiertas</h2>
+    <p style="text-align:center; margin:0 0 6px;"><strong>Agenda tu evaluación fonoaudiológica.</strong> Te esperamos.</p>
+    <div class="jornadas">
+      <div class="jornada">
+        <h3>Jornada mañana</h3>
+        <p>8:15 a 12:30 hrs</p>
       </div>
-      <button onclick="guardarMiFicha()">Guardar datos</button>
-      <button class="ghost" onclick="cerrarEditarMi()">Cancelar</button>
-      <div id="msgMiFicha" class="msg"></div>
-    </div>
-    <button class="ghost" id="btnEditarMi" onclick="abrirEditarMi()">Editar mis datos</button>
-
-    <h3 style="margin-top:22px;">Mis liquidaciones</h3>
-    <div id="tablaLiqMia"></div>
-    <div id="msgLiqMia" class="msg"></div>
-  </section>
-
-  <!-- FICHAS (sostenedor y directora) -->
-  <section id="vFichas" class="card oculto">
-    <h2>Fichas del personal</h2>
-    <div id="resumenCambios" class="msg"></div>
-    <div id="gridFichas" class="grid"></div>
-  </section>
-
-  <!-- DETALLE DE FICHA (sostenedor y directora) -->
-  <section id="vDetalle" class="card oculto">
-    <button class="ghost" onclick="irA('fichas')">← Volver a fichas</button>
-    <div id="contDetalle"></div>
-  </section>
-
-  <!-- USUARIOS (solo sostenedor) -->
-  <section id="vUsuarios" class="card oculto">
-    <h2>Crear usuario</h2>
-    <div class="fila">
-      <div><label>Correo</label><input id="uCorreo" type="email"></div>
-      <div><label>Nombre completo</label><input id="uNombreCompleto"></div>
-      <div><label>Nombre para mostrar</label><input id="uMostrar"></div>
-    </div>
-    <div class="fila">
-      <div><label>RUT</label><input id="uRut"></div>
-      <div><label>Cargo</label><input id="uCargo"></div>
-      <div><label>Nivel</label><input id="uNivel"></div>
-      <div><label>Rol</label>
-        <select id="uRol">
-          <option value="trabajadora">Trabajadora</option>
-          <option value="directora">Directora</option>
-          <option value="sostenedor">Sostenedor</option>
-        </select>
+      <div class="jornada">
+        <h3>Jornada tarde</h3>
+        <p>14:00 a 18:00 hrs</p>
       </div>
     </div>
-    <button onclick="crearUsuarioUI()">Crear y enviar invitación</button>
-    <button class="ghost" onclick="importarUI()">Importar desde la pestaña "Importar"</button>
-    <div id="msgUsuarios" class="msg"></div>
-    <h3 style="margin-top:22px;">Usuarios</h3>
-    <table id="tablaUsuarios"></table>
-  </section>
+    <p style="text-align:center; margin-top:20px;">
+      <a class="btn btn-whats" href="https://wa.me/56975274185" target="_blank" rel="noopener">Agendar por WhatsApp: +56 9 7527 4185</a>
+    </p>
+  </div>
+</section>
 
-  <!-- CAMBIAR CLAVE -->
-  <section id="vClave" class="card oculto">
-    <h2>Cambiar mi clave</h2>
-    <label>Clave actual</label><input id="cActual" type="password" autocomplete="current-password">
-    <label>Nueva clave</label><input id="cNueva1" type="password" autocomplete="new-password">
-    <label>Repite la nueva clave</label><input id="cNueva2" type="password" autocomplete="new-password">
-    <button onclick="cambiarMiClave()">Guardar</button>
-    <div id="msgClave" class="msg"></div>
-  </section>
+<section id="niveles">
+  <h2>Niveles de educación</h2>
+  <p style="text-align:center; margin:-8px 0 20px;">Atendemos niños y niñas entre 3 años y 5 años 11 meses.</p>
+  <div class="niveles">
+    <div class="nivel">
+      <h3>Medio Mayor</h3>
+    </div>
+    <div class="nivel">
+      <h3>Prekinder</h3>
+    </div>
+    <div class="nivel">
+      <h3>Kinder</h3>
+    </div>
+  </div>
+</section>
 
-  <!-- VISOR DE PDF (liquidaciones y documentos) -->
-  <section id="visorPanel" class="card oculto">
-    <h3>Vista previa: <span id="visorNombre"></span></h3>
-    <iframe id="visorPdf" class="visor"></iframe>
-    <button class="ghost" onclick="imprimirPdf()">Imprimir</button>
-    <a id="descargarPdf" download="archivo.pdf"><button class="ghost">Descargar PDF</button></a>
-    <button class="ghost" onclick="cerrarVisor()">Cerrar</button>
-  </section>
+<section id="info">
+  <h2>Información importante</h2>
+  <div class="niveles">
+    <div class="nivel">
+      <h3>Furgón escolar</h3>
+      <p>Claudio Martínez<br>+56 9 6504 2588</p>
+    </div>
+    <div class="nivel">
+      <h3>Horarios de jornada</h3>
+      <p>Mañana: 8:15 a 12:30 hrs<br>Tarde: 14:00 a 18:00 hrs</p>
+    </div>
+    <div class="nivel">
+      <h3>Contacto</h3>
+      <p>WhatsApp: +56 9 7527 4185<br>Teléfono: 652 710 143<br>escuela.lenguaje.huellitas@gmail.com<br>Volcán Antillanca N°45, Quilen</p>
+    </div>
+    <div class="nivel">
+      <h3>Reglamento Interno Escolar</h3>
+      <p><a href="REGLAMENTO_INTERNO_ESCOLAR.pdf" target="_blank" rel="noopener">Ver reglamento (PDF)</a><br><span style="font-size:.85rem;">Última actualización: 4 de diciembre de 2026</span></p>
+    </div>
+  </div>
+</section>
 
-  <!-- FIRMA DE LIQUIDACIÓN (trabajadora) -->
-  <section id="firmaPanel" class="card oculto">
-    <h3>Firma de la liquidación</h3>
-    <p class="sub">Firma dentro del recuadro con el mouse o el dedo, y luego guarda.</p>
-    <canvas id="lienzoFirma" class="lienzo" width="600" height="200"></canvas>
-    <button onclick="guardarFirma()">Guardar firma</button>
-    <button class="ghost" onclick="limpiarFirma()">Limpiar</button>
-    <button class="ghost" onclick="cerrarFirma()">Cancelar</button>
-    <div id="msgFirma" class="msg"></div>
-  </section>
-</main>
+<section id="nosotros">
+  <h2>Nosotros</h2>
+  <div class="nosotros">
+    <p>Escuela de Lenguaje Huellitas ofrece una opción de educación preescolar orientada a superar las dificultades de lenguaje en niños y niñas de entre 3 años y 5 años 11 meses de edad.</p>
+    <h3 style="font-family:Fredoka,sans-serif; color:var(--azul-oscuro);">Nuestra misión</h3>
+    <p>Lograr que nuestros alumnos/as superen su TEL, alcanzando una comunicación verbal efectiva en diferentes contextos, familiar, social y escolar, para que puedan enfrentar los nuevos desafíos de la educación regular y de la vida diaria.</p>
+    <h3 style="font-family:Fredoka,sans-serif; color:var(--azul-oscuro);">Nuestra visión</h3>
+    <p>Fortalecer la autonomía y calidad del establecimiento, atendiendo de forma integral a nuestros niños y niñas, donde predomine el respeto a la diversidad del entorno social, natural y cultural; potenciando la participación de la familia como agente educativo del proceso de enseñanza aprendizaje.</p>
+    <h3 style="font-family:Fredoka,sans-serif; color:var(--azul-oscuro);">Nuestros sellos</h3>
+    <p>La familia, Educación Cósmica y Solidaridad.</p>
+    <h3 style="font-family:Fredoka,sans-serif; color:var(--azul-oscuro);">Nuestro equipo</h3>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px;">
+      <div class="card" style="margin:0; border-top:5px solid var(--azul);"><strong>Jacqueline Fariña</strong><br><span style="font-size:.9rem;">Directora</span></div>
+      <div class="card" style="margin:0; border-top:5px solid var(--verde);"><strong>Romina Guerrero</strong><br><span style="font-size:.9rem;">Docente de aula</span></div>
+      <div class="card" style="margin:0; border-top:5px solid var(--verde);"><strong>Katherine Jaramillo</strong><br><span style="font-size:.9rem;">Docente de aula</span></div>
+      <div class="card" style="margin:0; border-top:5px solid var(--verde);"><strong>Carolina Ibacache</strong><br><span style="font-size:.9rem;">Docente de aula</span></div>
+      <div class="card" style="margin:0; border-top:5px solid var(--amarillo);"><strong>Valeska Hernández</strong><br><span style="font-size:.9rem;">Asistente de párvulos</span></div>
+      <div class="card" style="margin:0; border-top:5px solid var(--amarillo);"><strong>María Elena Gatica</strong><br><span style="font-size:.9rem;">Asistente de párvulos</span></div>
+      <div class="card" style="margin:0; border-top:5px solid var(--amarillo);"><strong>Marlene Farías</strong><br><span style="font-size:.9rem;">Asistente de párvulos</span></div>
+      <div class="card" style="margin:0; border-top:5px solid var(--naranja);"><strong>Karla Maldonado</strong><br><span style="font-size:.9rem;">Fonoaudióloga</span></div>
+    </div>
+  </div>
+</section>
 
-<script>
-  // Si el enlace trae ?reset=..., se muestra la pantalla para elegir clave
-  const RESET_TOKEN = <?!= JSON.stringify(reset) ?>;
-  let TOKEN = null, ROL = null, MI_NOMBRE = null, MI_FICHA = null, FICHA_ID = null, FIRMA_FILE = null;
-  const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-  const SITIO_PUBLICO = 'https://escuelahuellitas.github.io/';
+<section id="noticias">
+  <h2>Noticias y actividades</h2>
+  <div class="noticias">
+    <article class="card">
+      <img src="MATRICULAS%20ABIERTAS.jpeg" alt="Matrículas abiertas 2027" style="width:100%; display:block;">
+      <div class="cuerpo">
+        <h3>Matrículas abiertas 2027</h3>
+        <div class="fecha">Admisión</div>
+        <p>Revisa las jornadas y agenda tu evaluación fonoaudiológica.</p>
+      </div>
+    </article>
+    <article class="card">
+      <img src="EXCELENCIA%20ACADEMICA.jpeg" alt="Excelencia Académica 2026" style="width:100%; display:block;">
+      <div class="cuerpo">
+        <h3>Excelencia Académica 2026</h3>
+        <div class="fecha">Reconocimiento</div>
+        <p>Celebramos el trabajo de todo el equipo y de las familias durante este año.</p>
+      </div>
+    </article>
+    <article class="card">
+      <img src="TELETON.jpeg" alt="Campaña Teletón" style="width:100%; display:block;">
+      <div class="cuerpo">
+        <h3>Campaña Teletón</h3>
+        <div class="fecha">Solidaridad</div>
+        <p>Ex alumnos y familias se suman a la campaña. Te esperamos en nuestra escuelita.</p>
+      </div>
+    </article>
+    <article class="card">
+      <img src="TIAS.jpeg" alt="Equipo de la escuela" style="width:100%; display:block;">
+      <div class="cuerpo">
+        <h3>Día de la Educadora</h3>
+        <div class="fecha">Nuestro equipo</div>
+        <p>Celebramos a las educadoras y asistentes que hacen posible cada jornada.</p>
+      </div>
+    </article>
+  </div>
+</section>
 
-  function $(id) { return document.getElementById(id); }
-  function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-  function mostrar(id) {
-    ['vLogin','vReset','vMenu','vMiFicha','vFichas','vDetalle','vUsuarios','vClave','visorPanel','firmaPanel'].forEach(function (s) { $(s).classList.add('oculto'); });
-    $(id).classList.remove('oculto');
-    if (id === 'vLogin' || id === 'vReset') $('vMenu').classList.add('oculto');
-    else $('vMenu').classList.remove('oculto');
-  }
-  function msg(id, texto, ok) { $(id).textContent = texto || ''; $(id).className = 'msg ' + (ok ? 'ok' : 'error'); }
-  function msgG(texto, ok) { msg('msgGlobal', texto, ok); }
-  function errG(e) { msgG((e && e.message) || e, false); }
-  function rpc(nombre, args, ok, fallo) {
-    const r = google.script.run
-      .withSuccessHandler(ok)
-      .withFailureHandler(function (e) { (fallo || function (x) { alert(x.message || x); })(e); });
-    r[nombre].apply(r, args);
-  }
-  function esGestion() { return ROL === 'sostenedor' || ROL === 'directora'; }
+<section id="apoderados">
+  <div class="bloque apoderados">
+    <h2>Acceso para apoderados</h2>
+    <p>Aquí podrás revisar información de tu hijo o hija y documentos de la escuela. Estará disponible próximamente, con ingreso personal y seguro.</p>
+    <span class="btn btn-disabled">Próximamente</span>
+  </div>
+</section>
 
-  // ---------- Arranque ----------
-  if (RESET_TOKEN) { mostrar('vReset'); }
-  else { mostrar('vLogin'); }
+<section id="interno" style="padding-top:0">
+  <div class="bloque interno">
+    <h2>Equipo Huellitas</h2>
+    <p>Espacio interno para las educadoras y el equipo: plataformas, planes, documentos y el registro de la escuela. Requiere ingreso con cuenta autorizada.</p>
+    <ul class="lista-interna">
+      <li>Plataformas y recursos de trabajo</li>
+      <li>Planificaciones y planes por nivel</li>
+      <li>Documentos y formularios</li>
+    </ul>
+    <a class="btn btn-whats" href="https://script.google.com/macros/s/AKfycbxJTg5pByGE51HEjeN6VWje7av4PfKcFRKHFpj9y1nTCxJa-RxA4vsE34ZF2iwQI8JIjA/exec" target="_blank" rel="noopener">Ingresar al sistema interno</a>
+  </div>
+</section>
 
-  // ---------- Ingreso ----------
-  function ingresar() {
-    msg('msgLogin', 'Revisando...', true);
-    rpc('login', [$('correo').value, $('clave').value], function (r) {
-      if (!r.ok) { msg('msgLogin', r.error, false); return; }
-      TOKEN = r.token; ROL = r.rol; MI_NOMBRE = r.nombre;
-      $('btnSalir').classList.remove('oculto');
-      document.querySelectorAll('.gestion').forEach(function (b) { b.classList.toggle('oculto', !esGestion()); });
-      document.querySelectorAll('.soloSG').forEach(function (b) { b.classList.toggle('oculto', ROL !== 'sostenedor'); });
-      irA('miFicha');
-    });
-  }
+<footer id="contacto">
+  <p class="frase">Un lugar para recordar</p>
+  <p>WhatsApp: <a href="https://wa.me/56975274185" target="_blank" rel="noopener">+56 9 7527 4185</a></p>
+  <p>Volcán Antillanca N°45, Quilen, Puerto Varas, X Región de los Lagos</p>
+  <div class="redes">
+    <a href="https://www.instagram.com/escueladelenguajehuellitas/" target="_blank" rel="noopener">Instagram</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.facebook.com/escuelahuellitas" target="_blank" rel="noopener">Facebook</a>
+  </div>
+  <p style="font-size:.8rem; opacity:.8;">© Escuela de Lenguaje Huellitas</p>
+</footer>
 
-  function salir() {
-    var irAlSitio = function () {
-      try { window.top.location.href = SITIO_PUBLICO; }
-      catch (e) { window.location.href = SITIO_PUBLICO; }
-    };
-    var token = TOKEN;
-    TOKEN = null; ROL = null;
-    $('btnSalir').classList.add('oculto');
-    mostrar('vLogin');
-    if (token) rpc('cerrarSesion', [token], irAlSitio, irAlSitio);
-    else irAlSitio();
-  }
-
-  // ---------- Navegación ----------
-  function irA(sección) {
-    msgG('', true);
-    if (sección === 'miFicha') { mostrar('vMiFicha'); cargarMiFicha(); }
-    if (sección === 'fichas') { mostrar('vFichas'); cargarFichas(); }
-    if (sección === 'usuarios') { mostrar('vUsuarios'); cargarUsuarios(); }
-    if (sección === 'clave') { mostrar('vClave'); }
-  }
-
-  // ---------- Visor de PDF ----------
-  function abrirVisor(r) {
-    $('visorNombre').textContent = String(r.nombre || '').replace(/\.pdf$/i, '');
-    $('visorPdf').src = r.data;
-    $('descargarPdf').href = r.data;
-    $('descargarPdf').download = r.nombre;
-    $('visorPanel').classList.remove('oculto');
-    $('visorPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  function cerrarVisor() { $('visorPanel').classList.add('oculto'); $('visorPdf').src = ''; }
-  function imprimirPdf() {
-    try { $('visorPdf').contentWindow.print(); }
-    catch (e) { msgG('Para imprimir, descarga el PDF y ábrelo.', false); }
-  }
-
-  // ---------- Liquidaciones (tabla por año y mes) ----------
-  function parsearLiq(nombre) {
-    const m = String(nombre).match(/^(\d{4})-(\d{2})/);
-    return m ? { y: m[1], m: parseInt(m[2], 10) } : null;
-  }
-  function tablaLiquidaciones(cont, lista, opts) {
-    cont.innerHTML = '';
-    const porClave = {}, anios = { '2026': true };
-    lista.forEach(function (l) {
-      const p = parsearLiq(l.nombre);
-      if (p) { porClave[p.y + '-' + p.m] = l; anios[p.y] = true; }
-    });
-    Object.keys(anios).sort(function (a, b) { return b - a; }).forEach(function (y) {
-      const h = document.createElement('h3');
-      h.textContent = 'Liquidaciones ' + y;
-      h.style.marginTop = '18px';
-      cont.appendChild(h);
-      const t = document.createElement('table');
-      t.innerHTML = '<tr><th>Mes</th><th>Liquidación</th><th>Firma</th></tr>';
-      for (let m = 1; m <= 12; m++) {
-        const l = porClave[y + '-' + m];
-        const tr = document.createElement('tr');
-        const tdMes = document.createElement('td'); tdMes.textContent = MESES[m - 1];
-        const tdPdf = document.createElement('td');
-        const tdFirma = document.createElement('td');
-        if (!l) {
-          tdPdf.innerHTML = '<span class="sub">Sin PDF</span>';
-          tdFirma.innerHTML = '<span class="sub">—</span>';
-        } else {
-          const ver = document.createElement('button'); ver.className = 'ghost mini'; ver.textContent = 'Ver PDF';
-          ver.onclick = function () { opts.ver(l.id, abrirVisor); };
-          tdPdf.appendChild(ver);
-          if (l.firmada) {
-            tdFirma.innerHTML = '<span class="badge ok">Firmada ' + esc(l.firmada) + '</span>';
-          } else if (opts.firmar) {
-            const b = document.createElement('button'); b.className = 'mini'; b.textContent = 'Firmar';
-            b.onclick = function () { opts.firmar(l); };
-            tdFirma.appendChild(b);
-          } else {
-            tdFirma.innerHTML = '<span class="badge falta">Sin firmar</span>';
-          }
-        }
-        tr.appendChild(tdMes); tr.appendChild(tdPdf); tr.appendChild(tdFirma);
-        t.appendChild(tr);
-      }
-      cont.appendChild(t);
-    });
-  }
-
-  // ---------- Firma ----------
-  const lienzo = $('lienzoFirma');
-  const ctxF = lienzo.getContext('2d');
-  let dibujando = false, hayTrazo = false;
-  function posLienzo(e) {
-    const r = lienzo.getBoundingClientRect();
-    return { x: (e.clientX - r.left) * lienzo.width / r.width, y: (e.clientY - r.top) * lienzo.height / r.height };
-  }
-  lienzo.addEventListener('pointerdown', function (e) {
-    dibujando = true;
-    const p = posLienzo(e);
-    ctxF.beginPath(); ctxF.moveTo(p.x, p.y);
-    ctxF.strokeStyle = '#1a3f9c'; ctxF.lineWidth = 3; ctxF.lineCap = 'round';
-    e.preventDefault();
-  });
-  lienzo.addEventListener('pointermove', function (e) {
-    if (!dibujando) return;
-    const p = posLienzo(e);
-    ctxF.lineTo(p.x, p.y); ctxF.stroke(); hayTrazo = true;
-  });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
-    lienzo.addEventListener(ev, function () { dibujando = false; });
-  });
-  function abrirFirma(fileId) {
-    FIRMA_FILE = fileId;
-    limpiarFirma();
-    msg('msgFirma', '', true);
-    $('firmaPanel').classList.remove('oculto');
-    $('firmaPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  function cerrarFirma() { $('firmaPanel').classList.add('oculto'); }
-  function limpiarFirma() { ctxF.clearRect(0, 0, lienzo.width, lienzo.height); hayTrazo = false; }
-  function guardarFirma() {
-    if (!hayTrazo) { msg('msgFirma', 'Firma primero dentro del recuadro.', false); return; }
-    rpc('firmarLiquidacion', [TOKEN, FIRMA_FILE, lienzo.toDataURL('image/png')], function () {
-      cerrarFirma();
-      msgG('Liquidación firmada.', true);
-      cargarLiqMia();
-    }, function (e) { msg('msgFirma', (e && e.message) || e, false); });
-  }
-
-  // ---------- Mi ficha (trabajadora) ----------
-  function cargarMiFicha() {
-    rpc('miFicha', [TOKEN], function (f) {
-      MI_FICHA = f;
-      $('miNombre').textContent = f.mostrar;
-      $('miRut').textContent = f.rut ? 'RUT: ' + f.rut : '';
-      $('miCargo').textContent = f.cargo;
-      $('miNivel').textContent = f.nivel ? 'Nivel: ' + f.nivel : '';
-      $('fotoMia').src = f.foto || '';
-      $('fotoMia').style.visibility = f.foto ? 'visible' : 'hidden';
-      $('miDatosVista').innerHTML =
-        '<p><strong>Teléfono:</strong> ' + esc(f.telefono || '—') + '</p>' +
-        '<p><strong>Dirección:</strong> ' + esc(f.direccion || '—') + '</p>' +
-        '<p><strong>Correo de contacto:</strong> ' + esc(f.correoContacto || '—') + '</p>';
-      cerrarEditarMi();
-    }, errG);
-    cargarLiqMia();
-  }
-  function cargarLiqMia() {
-    rpc('misLiquidaciones', [TOKEN], function (lista) {
-      tablaLiquidaciones($('tablaLiqMia'), lista, {
-        ver: function (fileId, cb) { rpc('verLiquidacion', [TOKEN, fileId], cb, errG); },
-        firmar: function (l) { abrirFirma(l.id); }
-      });
-    }, errG);
-  }
-  function abrirEditarMi() {
-    $('mTelefono').value = MI_FICHA.telefono || '';
-    $('mDireccion').value = MI_FICHA.direccion || '';
-    $('mCorreo').value = MI_FICHA.correoContacto || '';
-    $('miDatosForm').classList.remove('oculto');
-    $('btnEditarMi').classList.add('oculto');
-  }
-  function cerrarEditarMi() {
-    $('miDatosForm').classList.add('oculto');
-    $('btnEditarMi').classList.remove('oculto');
-    msg('msgMiFicha', '', true);
-  }
-  function guardarMiFicha() {
-    const datos = { telefono: $('mTelefono').value, direccion: $('mDireccion').value, correoContacto: $('mCorreo').value };
-    rpc('editarMiFicha', [TOKEN, datos], function () {
-      msgG('Datos guardados.', true);
-      cargarMiFicha();
-    }, function (e) { msg('msgMiFicha', (e && e.message) || e, false); });
-  }
-
-  function subirMiFoto() {
-    const f = $('archivoFoto').files[0];
-    if (!f) { msg('msgFoto', 'Elige una imagen primero.', false); return; }
-    if (f.size > 2500000) { msg('msgFoto', 'La imagen es muy pesada (máximo 2,5 MB).', false); return; }
-    const lector = new FileReader();
-    lector.onload = function () {
-      msg('msgFoto', 'Subiendo...', true);
-      rpc('subirFoto', [TOKEN, lector.result], function (r) {
-        msg('msgFoto', 'Foto actualizada.', true);
-        $('fotoMia').src = r.foto;
-        $('fotoMia').style.visibility = 'visible';
-      }, function (e) { msg('msgFoto', (e && e.message) || e, false); });
-    };
-    lector.readAsDataURL(f);
-  }
-
-  // ---------- Fichas (sostenedor y directora) ----------
-  function cargarFichas() {
-    rpc('listarFichas', [TOKEN], function (lista) {
-      const g = $('gridFichas');
-      g.innerHTML = '';
-      const pend = lista.filter(function (p) { return p.pendiente; }).length;
-      $('resumenCambios').textContent = pend ? (pend + ' ficha(s) con cambios sin revisar (en verde).') : 'No hay cambios pendientes de revisar.';
-      $('resumenCambios').className = 'msg ' + (pend ? 'ok' : '');
-      lista.forEach(function (p) {
-        const d = document.createElement('div');
-        d.className = 'persona' + (p.pendiente ? ' cambio' : '');
-        d.innerHTML = '<img src="' + (p.foto || '') + '" alt=""><strong></strong><div class="sub"></div>';
-        d.querySelector('strong').textContent = p.mostrar;
-        d.children[2].innerHTML =
-          '<span class="estado ' + (p.activo ? 'activa' : 'inactiva') + '">' +
-          (p.tieneCuenta ? (p.activo ? 'Activa' : 'Inactiva') : 'Sin cuenta de acceso') + '</span><div>' + esc(p.cargo) + '</div>';
-        if (p.pendiente) {
-          const b = document.createElement('div');
-          b.innerHTML = '<span class="badge-cambio">Cambio ' + esc(p.cambioFecha) + '</span><div class="sub">' + esc(p.cambioCampos) + '</div>';
-          d.appendChild(b);
-        }
-        const ver = document.createElement('button'); ver.className = 'ghost'; ver.textContent = 'Gestionar';
-        ver.onclick = function () { verFicha(p.fichaId); };
-        d.appendChild(ver);
-        g.appendChild(d);
-      });
-    }, errG);
-  }
-
-  function verFicha(fichaId) {
-    FICHA_ID = fichaId;
-    rpc('detalleFicha', [TOKEN, fichaId], renderDetalle, errG);
-  }
-
-  function renderDetalle(f) {
-    mostrar('vDetalle');
-    const c = $('contDetalle');
-    const soySG = f.soySostenedor;
-    const aviso = f.cambioCampos
-      ? '<p><span class="badge-cambio">Último cambio ' + esc(f.cambioFecha) + '</span> ' + esc(f.cambioCampos) + '</p>'
-      : '';
-    c.innerHTML =
-      aviso +
-      '<div class="fila"><div><img class="foto-grande" id="dFoto" src="' + esc(f.foto) + '" alt="">' +
-      '<input type="file" id="dArchivoFoto" accept="image/png,image/jpeg">' +
-      '<button class="ghost" id="dBtnFoto">Subir o cambiar foto</button></div>' +
-      '<div><h2>' + esc(f.mostrar) + '</h2><p>' + esc(f.nombreCompleto) + '</p><p>RUT: ' + esc(f.rut || '—') + '</p></div></div>' +
-      '<h3>Datos</h3>' +
-      '<div class="fila"><div><label>Nombre para mostrar</label><input id="dMostrar" value="' + esc(f.mostrar) + '"></div>' +
-      '<div><label>Cargo / perfil</label><input id="dCargo" value="' + esc(f.cargo) + '"></div>' +
-      '<div><label>Nivel</label><input id="dNivel" value="' + esc(f.nivel) + '"></div></div>' +
-      '<div class="fila"><div><label>Teléfono</label><input id="dTelefono" value="' + esc(f.telefono) + '"></div>' +
-      '<div><label>Dirección</label><input id="dDireccion" value="' + esc(f.direccion) + '"></div>' +
-      (soySG ? '<div><label>Correo de contacto</label><input id="dCorreoC" type="email" value="' + esc(f.correo) + '"></div>' : '') + '</div>' +
-      '<button id="dBtnGuardar">Guardar datos</button>' +
-      '<h3>Cuenta de acceso</h3><div id="dCuenta"></div>' +
-      '<h3>Documentos</h3><div id="dDocs"></div>' +
-      '<h3>Liquidaciones</h3><div id="dLiq"></div>';
-
-    $('dBtnFoto').onclick = function () {
-      const file = $('dArchivoFoto').files[0];
-      if (!file) { msgG('Elige una imagen primero.', false); return; }
-      if (file.size > 2500000) { msgG('La imagen supera 2,5 MB.', false); return; }
-      const lector = new FileReader();
-      lector.onload = function () {
-        rpc('subirFotoFicha', [TOKEN, FICHA_ID, lector.result], function (r) {
-          $('dFoto').src = r.foto;
-          msgG('Foto actualizada.', true);
-        }, errG);
-      };
-      lector.readAsDataURL(file);
-    };
-
-    $('dBtnGuardar').onclick = function () {
-      const datos = { mostrar: $('dMostrar').value, cargo: $('dCargo').value, nivel: $('dNivel').value, telefono: $('dTelefono').value, direccion: $('dDireccion').value };
-      if (soySG) datos.correo = $('dCorreoC').value;
-      rpc('editarFicha', [TOKEN, FICHA_ID, datos], function () { msgG('Datos guardados.', true); }, errG);
-    };
-
-    const cu = $('dCuenta');
-    if (f.cuenta) {
-      cu.innerHTML = '<p>' + (soySG ? 'Correo de ingreso: <strong>' + esc(f.cuenta.correo) + '</strong> · ' : '') +
-        'Rol: ' + esc(f.cuenta.rol) + ' · ' + (f.cuenta.activo ? '<span class="activa">Activa</span>' : '<span class="inactiva">Inactiva</span>') + '</p>';
-      const bAct = document.createElement('button');
-      bAct.className = f.cuenta.activo ? 'peligro' : '';
-      bAct.textContent = f.cuenta.activo ? 'Desactivar cuenta' : 'Activar cuenta';
-      bAct.onclick = function () {
-        rpc('cambiarActivo', [TOKEN, f.cuenta.userId, !f.cuenta.activo], function () { msgG('Cuenta actualizada.', true); verFicha(FICHA_ID); }, errG);
-      };
-      cu.appendChild(bAct);
-      const bRes = document.createElement('button'); bRes.className = 'ghost'; bRes.textContent = 'Enviar restablecimiento de clave';
-      bRes.onclick = function () {
-        rpc('enviarRestablecer', [TOKEN, f.cuenta.userId], function () { msgG('Enlace enviado al correo de la persona.', true); }, errG);
-      };
-      cu.appendChild(bRes);
-    } else if (soySG) {
-      cu.innerHTML = '<p class="sub">Esta persona aún no tiene cuenta. Agrega su correo y envía la invitación para que cree su clave.</p>' +
-        '<div class="fila"><div><label>Correo de ingreso</label><input id="iCorreo" type="email"></div>' +
-        '<div><label>Rol</label><select id="iRol"><option value="trabajadora">Trabajadora</option><option value="directora">Directora</option><option value="sostenedor">Sostenedor</option></select></div></div>';
-      const b = document.createElement('button'); b.textContent = 'Enviar invitación';
-      b.onclick = function () {
-        rpc('invitarFicha', [TOKEN, FICHA_ID, $('iCorreo').value, $('iRol').value], function () { msgG('Invitación enviada.', true); verFicha(FICHA_ID); }, errG);
-      };
-      cu.appendChild(b);
-    } else {
-      cu.innerHTML = '<p class="sub">Sin cuenta de acceso. El sostenedor puede crearla.</p>';
-    }
-
-    const dd = $('dDocs');
-    f.documentos.forEach(function (d) {
-      const box = document.createElement('div'); box.className = 'doc';
-      const tiene = d.archivos.length > 0;
-      box.innerHTML = '<strong>' + esc(d.label) + '</strong> <span class="badge ' + (tiene ? 'ok' : 'falta') + '">' + (tiene ? '✓ Cargado' : 'Pendiente') + '</span>';
-      d.archivos.forEach(function (a) {
-        const row = document.createElement('div'); row.style.marginTop = '8px';
-        row.innerHTML = '<span class="sub">' + esc(a.nombre) + ' · ' + esc(a.fecha) + '</span> ';
-        const ver = document.createElement('button'); ver.className = 'ghost mini'; ver.textContent = 'Ver';
-        ver.onclick = function () { rpc('verDocumento', [TOKEN, FICHA_ID, a.id], abrirVisor, errG); };
-        const del = document.createElement('button'); del.className = 'peligro mini'; del.textContent = 'Eliminar';
-        del.onclick = function () {
-          if (!confirm('¿Eliminar este archivo?')) return;
-          rpc('eliminarDocumento', [TOKEN, FICHA_ID, a.id], function () { msgG('Archivo eliminado.', true); verFicha(FICHA_ID); }, errG);
-        };
-        row.appendChild(ver); row.appendChild(del); box.appendChild(row);
-      });
-      const up = document.createElement('div'); up.style.marginTop = '8px';
-      up.innerHTML = '<input type="file" id="up_' + d.key + '" accept="application/pdf,image/png,image/jpeg">';
-      const bu = document.createElement('button'); bu.className = 'mini';
-      bu.textContent = d.multiple ? 'Agregar anexo' : (tiene ? 'Reemplazar' : 'Subir');
-      bu.onclick = function () { subirDoc(d.key); };
-      up.appendChild(bu); box.appendChild(up);
-      dd.appendChild(box);
-    });
-
-    tablaLiquidaciones($('dLiq'), f.liquidaciones, {
-      ver: function (fileId, cb) { rpc('verLiquidacionFicha', [TOKEN, FICHA_ID, fileId], cb, errG); }
-    });
-  }
-
-  function subirDoc(key) {
-    const file = $('up_' + key).files[0];
-    if (!file) { msgG('Elige un archivo primero.', false); return; }
-    if (file.size > 5000000) { msgG('El archivo supera 5 MB.', false); return; }
-    const lector = new FileReader();
-    lector.onload = function () {
-      rpc('subirDocumento', [TOKEN, FICHA_ID, key, file.name, lector.result], function () {
-        msgG('Documento cargado.', true);
-        verFicha(FICHA_ID);
-      }, errG);
-    };
-    lector.readAsDataURL(file);
-  }
-
-  // ---------- Usuarios (sostenedor) ----------
-  function cargarUsuarios() {
-    rpc('listarUsuarios', [TOKEN], function (lista) {
-      const t = $('tablaUsuarios');
-      t.innerHTML = '<tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th></th></tr>';
-      lista.forEach(function (u) {
-        const tr = document.createElement('tr');
-        tr.innerHTML = '<td></td><td></td><td>' + esc(u.rol) + '</td><td>' + (u.activo ? 'Activa' : 'Inactiva') + '</td><td></td>';
-        tr.children[0].textContent = u.nombre;
-        tr.children[1].textContent = u.correo;
-        const b = document.createElement('button'); b.className = u.activo ? 'peligro' : ''; b.textContent = u.activo ? 'Desactivar' : 'Activar';
-        b.onclick = function () { cambiarActivo(u.id, !u.activo, cargarUsuarios); };
-        const r = document.createElement('button'); r.className = 'ghost'; r.textContent = 'Restablecer clave';
-        r.onclick = function () { restablecerUI(u.id); };
-        tr.children[4].appendChild(b); tr.children[4].appendChild(r);
-        t.appendChild(tr);
-      });
-    }, errG);
-  }
-
-  function cambiarActivo(userId, activo, despues) {
-    rpc('cambiarActivo', [TOKEN, userId, activo], function () {
-      msgG(activo ? 'Usuaria activada.' : 'Usuaria desactivada.', true);
-      if (despues) despues();
-    }, errG);
-  }
-
-  function restablecerUI(userId) {
-    rpc('enviarRestablecer', [TOKEN, userId], function () { msgG('Enlace enviado al correo de la persona.', true); }, errG);
-  }
-
-  function crearUsuarioUI() {
-    const datos = { nombreCompleto: $('uNombreCompleto').value, mostrar: $('uMostrar').value, rut: $('uRut').value, cargo: $('uCargo').value, nivel: $('uNivel').value };
-    rpc('crearUsuarioWeb', [TOKEN, $('uCorreo').value, $('uMostrar').value, $('uRol').value, datos], function () {
-      msg('msgUsuarios', 'Usuario creado. Le llegó un correo para elegir su clave.', true);
-      cargarUsuarios();
-    }, function (e) { msg('msgUsuarios', (e && e.message) || e, false); });
-  }
-
-  function importarUI() {
-    msg('msgUsuarios', 'Importando...', true);
-    rpc('importarFichas', [TOKEN], function (res) { msg('msgUsuarios', res.join(' · '), true); cargarUsuarios(); },
-      function (e) { msg('msgUsuarios', (e && e.message) || e, false); });
-  }
-
-  // ---------- Clave ----------
-  function cambiarMiClave() {
-    const n1 = $('cNueva1').value, n2 = $('cNueva2').value;
-    if (n1 !== n2) { msg('msgClave', 'Las claves nuevas no coinciden.', false); return; }
-    rpc('cambiarClave', [TOKEN, $('cActual').value, n1], function () { msg('msgClave', 'Clave cambiada.', true); },
-      function (e) { msg('msgClave', (e && e.message) || e, false); });
-  }
-
-  // ---------- Restablecer desde el correo ----------
-  function guardarResetear() {
-    const n1 = $('nueva1').value, n2 = $('nueva2').value;
-    if (n1 !== n2) { msg('msgReset', 'Las claves no coinciden.', false); return; }
-    rpc('restablecer', [RESET_TOKEN, n1], function () {
-      msg('msgReset', 'Clave guardada. Ya puedes ingresar.', true);
-      setTimeout(function () { mostrar('vLogin'); }, 1500);
-    }, function (e) { msg('msgReset', (e && e.message) || e, false); });
-  }
-</script>
 </body>
 </html>
