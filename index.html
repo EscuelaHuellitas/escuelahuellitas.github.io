@@ -367,16 +367,44 @@
     <p>Fortalecer la autonomía y calidad del establecimiento, atendiendo de forma integral a nuestros niños y niñas, donde predomine el respeto a la diversidad del entorno social, natural y cultural; potenciando la participación de la familia como agente educativo del proceso de enseñanza aprendizaje.</p>
     <h3 style="font-family:Fredoka,sans-serif; color:var(--azul-oscuro);">Nuestros sellos</h3>
     <p>La familia, Educación Cósmica y Solidaridad.</p>
-    <h3 style="font-family:Fredoka,sans-serif; color:var(--azul-oscuro);">Nuestro equipo</h3>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px;">
-      <div class="card" style="margin:0; border-top:5px solid var(--azul);"><strong>Jacqueline Fariña</strong><br><span style="font-size:.9rem;">Directora</span></div>
-      <div class="card" style="margin:0; border-top:5px solid var(--verde);"><strong>Romina Guerrero</strong><br><span style="font-size:.9rem;">Docente de aula</span></div>
-      <div class="card" style="margin:0; border-top:5px solid var(--verde);"><strong>Katherine Jaramillo</strong><br><span style="font-size:.9rem;">Docente de aula</span></div>
-      <div class="card" style="margin:0; border-top:5px solid var(--verde);"><strong>Carolina Ibacache</strong><br><span style="font-size:.9rem;">Docente de aula</span></div>
-      <div class="card" style="margin:0; border-top:5px solid var(--amarillo);"><strong>Valeska Hernández</strong><br><span style="font-size:.9rem;">Asistente de párvulos</span></div>
-      <div class="card" style="margin:0; border-top:5px solid var(--amarillo);"><strong>María Elena Gatica</strong><br><span style="font-size:.9rem;">Asistente de párvulos</span></div>
-      <div class="card" style="margin:0; border-top:5px solid var(--amarillo);"><strong>Marlene Farías</strong><br><span style="font-size:.9rem;">Asistente de párvulos</span></div>
-      <div class="card" style="margin:0; border-top:5px solid var(--naranja);"><strong>Karla Maldonado</strong><br><span style="font-size:.9rem;">Fonoaudióloga</span></div>
+    <h3 style="font-family:Fredoka,sans-serif; color:var(--azul-oscuro); margin-top:18px;">Nuestro equipo</h3>
+    <style>
+      .arbol { display:flex; flex-direction:column; align-items:center; margin-top:10px; }
+      .arbol .miembro { background:#fff; border-radius:14px; padding:12px 10px; text-align:center; box-shadow:0 4px 12px rgba(31,99,176,.12); border-top:5px solid var(--c); width:100%; }
+      .arbol .miembro .foto { width:78px; height:78px; border-radius:50%; margin:0 auto 8px; background:#eef4ff; border:2px dashed var(--c); color:var(--c); display:flex; align-items:center; justify-content:center; font-family:Fredoka,sans-serif; font-weight:700; font-size:1.4rem; }
+      .arbol .miembro strong { display:block; font-family:Fredoka,sans-serif; color:var(--azul-oscuro); }
+      .arbol .miembro span { font-size:.9rem; color:#5a6b85; }
+      .arbol .directora { width:260px; }
+      .arbol .tronco { width:3px; height:26px; background:#9fb6dc; }
+      .arbol .rama { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; width:100%; position:relative; padding-top:26px; }
+      .arbol .rama::before { content:""; position:absolute; top:0; left:16.66%; right:16.66%; height:3px; background:#9fb6dc; }
+      .arbol .grupo { display:flex; flex-direction:column; align-items:center; gap:12px; position:relative; }
+      .arbol .grupo::before { content:""; position:absolute; top:-26px; left:50%; width:3px; height:26px; background:#9fb6dc; transform:translateX(-50%); }
+      .arbol .grupo h4 { margin:0; font-family:Fredoka,sans-serif; color:var(--azul-oscuro); font-size:1rem; }
+      .arbol .grupo .miembro { width:100%; max-width:220px; }
+      @media (max-width:640px) { .arbol .rama { grid-template-columns:1fr; } .arbol .rama::before { display:none; } .arbol .grupo::before { display:none; } }
+    </style>
+    <div class="arbol">
+      <div class="miembro directora" style="--c:var(--azul)"><div class="foto">JF</div><strong>Jacqueline Fariña</strong><span>Directora</span></div>
+      <div class="tronco"></div>
+      <div class="rama">
+        <div class="grupo">
+          <h4>Docentes</h4>
+          <div class="miembro" style="--c:var(--verde)"><div class="foto" aria-label="Foto próximamente">RG</div><strong>Romina Guerrero</strong><span>Docente</span></div>
+          <div class="miembro" style="--c:var(--verde)"><div class="foto" aria-label="Foto próximamente">KJ</div><strong>Katherine Jaramillo</strong><span>Docente</span></div>
+          <div class="miembro" style="--c:var(--verde)"><div class="foto" aria-label="Foto próximamente">CI</div><strong>Carolina Ibacache</strong><span>Docente</span></div>
+        </div>
+        <div class="grupo">
+          <h4>Fonoaudiología</h4>
+          <div class="miembro" style="--c:var(--naranja)"><div class="foto" aria-label="Foto próximamente">KM</div><strong>Karla Maldonado</strong><span>Fonoaudióloga</span></div>
+        </div>
+        <div class="grupo">
+          <h4>Asistentes</h4>
+          <div class="miembro" style="--c:var(--amarillo)"><div class="foto" aria-label="Foto próximamente">VH</div><strong>Valeska Hernández</strong><span>Asistente</span></div>
+          <div class="miembro" style="--c:var(--amarillo)"><div class="foto" aria-label="Foto próximamente">MG</div><strong>María Elena Gatica</strong><span>Asistente</span></div>
+          <div class="miembro" style="--c:var(--amarillo)"><div class="foto" aria-label="Foto próximamente">MF</div><strong>Marlene Farías</strong><span>Asistente</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
